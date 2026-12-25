@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Fedorov.theorem1",
+    "Fedorov.proposition1",
+    "Fedorov.proposition2",
+    "Fedorov.minimum_twenty_pairs"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

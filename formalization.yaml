@@ -1,0 +1,136 @@
+version: v0.4
+project:
+  name: A counterexample to Grünbaum's conjecture on nonconvex parallelohedra
+  description: A nonconvex polyhedral ball with 14 integer vertices, 25 straight edges and 13 faces
+    in distinct planes tiles three-space by translations in 2ℤ × ℤ × ℤ. No grouping of whole faces
+    has the incidences of any of the five convex Fedorov types. A second example has 38 triangular
+    faces. For a third tile the minimum number of translated pairs of patches is exactly twenty.
+  authors:
+  - Adam Henriksson
+  responsible_maintainers:
+  - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.MG
+  - math.CO
+  msc2020:
+  - 52C22
+  - 05B45
+  - 05C83
+sources:
+- title: A counterexample to Grünbaum's conjecture on nonconvex parallelohedra
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25617014
+  location: paper.pdf
+  type: paper
+  relationship: formalizes
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: Revised version, 25 December 2026.
+- title: A 14-vertex lattice tile with no face grouping of Fedorov type
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.24386839
+  location: https://zenodo.org/records/24386839
+  type: paper
+  relationship: background
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: First version, 20 November 2026.
+- title: The Bilinski dodecahedron and assorted parallelohedra, zonohedra, monohedra, isozonohedra,
+    and otherhedra
+  authors:
+  - B. Grünbaum
+  type: paper
+  relationship: background
+  note: The original grouping question, reference G1.
+  id: doi:10.1007/s00283-010-9138-7
+  location: https://doi.org/10.1007/s00283-010-9138-7
+- title: Tilings by some nonconvex parallelohedra
+  authors:
+  - B. Grünbaum
+  type: paper
+  relationship: background
+  note: Geombinatorics 19 (2010), 100–107. The conjecture and its examples, reference G2.
+- title: Nachala ucheniya o figurakh
+  authors:
+  - E. S. Fedorov
+  type: paper
+  relationship: background
+  note: St. Petersburg, 1885. The five convex types, reference F.
+- title: Graph minors. I. Excluding a forest
+  authors:
+  - N. Robertson
+  - P. D. Seymour
+  type: paper
+  relationship: background
+  note: The pathwidth obstruction, reference RS.
+related_formalizations:
+- id: https://zenodo.org/records/25617014
+  relationship: adapts
+  note: The revised Fedorov project for Lean 4.24.0, including the twenty-pair construction, is
+    the source of this Lean 4.35.0 development.
+status:
+  scope: Theorem 1, Propositions 1 and 2, and the sharpness result of Section 5.5. Both the lower
+    and upper bounds of twenty concern the same semicross tile.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2 Astra
+    framework: OpenAI
+    tool_setup: The manuscript credits GPT-6.2 Astra with the main AI contributions to the original
+      proof and reports AI assistance with the research, programs, formalization, draft and revision.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Port to Lean 4.35.0 and Mathlib, standalone statements, comparison targets, local
+      checks and submission documentation.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: The comparison fixes the five explicit convex models in the paper. It does not formalize
+    the classification of all convex parallelohedra, the historical rhombic example or the generic
+    displacement argument. The incidence condition permits disconnected unions of whole faces. The
+    pairing condition requires connected patches. Coordinates for the semicross use quarter-unit
+    lengths.
+review:
+  status: self-assessed
+  notes: The results have not been independently reviewed. The comparison selects the three numbered
+    results and the exact minimum for the third tile. The archive also contains a separate check
+    of the integer displacement data.
+alignment:
+  namespace: Fedorov
+  statements:
+  - source: Theorem 1, the 14-vertex integer tile
+    lean: Fedorov.theorem1
+    module: Solution
+    status: proved
+  - source: Proposition 1, a tile with 38 rational triangular faces
+    lean: Fedorov.proposition1
+    module: Solution
+    status: proved
+  - source: Proposition 2, the semicross and the lower bound for every translated pairing
+    lean: Fedorov.proposition2
+    module: Solution
+    status: proved
+  - source: Section 5.5, the minimum of twenty pairs on the semicross
+    lean: Fedorov.minimum_twenty_pairs
+    module: Solution
+    status: proved
